@@ -1,38 +1,52 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# rackup
 
-## About Laravel
+Laravel for Rust（Axum / Tokio）で作る Web アプリ。フロントエンドは Inertia + React + TypeScript + Tailwind、DB は PostgreSQL 17。
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+## 必要なもの
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+- Rust 1.99 以上
+- Node.js と npm
+- Docker（開発用の DB と pgAdmin 用）
+- [Laravel CLI](https://laravel.com/rust/docs/installation)（`laravel` コマンド）
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 初回セットアップ
 
-## Learning Laravel
+```sh
+cp .env.example .env     # .env を作り、DB の値などを自分で合わせる
+npm install
+```
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+`.env` では、`DATABASE_URL` と `POSTGRES_*` を同じ値に合わせる。パスワードに記号を使う場合、`DATABASE_URL` ではパーセントエンコードが必要。
 
-## Contributing
+## 起動手順
 
-We welcome bug reports and feature ideas as [issues](https://github.com/laravel/rust/issues). This repository doesn't accept pull requests from outside contributors. Instead, once the Laravel team approves an issue, an agent makes the change and opens the pull request. To learn what makes a good issue and what happens after you open one, check out the [contribution guide](CONTRIBUTING.md).
+```sh
+docker compose up -d     # DB（5432）と pgAdmin（5050）を起動（Claude Code では /dev-up）
+laravel migrate          # マイグレーションを実行
+laravel dev              # アプリ・キュー・Vite を同時に起動
+```
 
-## Code of Conduct
+| 用途 | URL / ポート |
+|---|---|
+| アプリ | http://127.0.0.1:8000 |
+| pgAdmin | http://localhost:5050（サーバー登録のホストは `db`、ポートは `5432`） |
+| PostgreSQL | 127.0.0.1:5432 |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 開発中の確認
 
-## Security Vulnerabilities
+```sh
+cargo fmt
+cargo clippy --all-targets -- -D warnings
+cargo test
+npm run types:check
+npm run check
+```
 
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
+## 参考
 
-## License
+- [Laravel for Rust ドキュメント](https://laravel.com/rust/docs)
+- 同梱ドキュメントの場所: `node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs`
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## ライセンス
+
+[MIT](LICENSE.md)
