@@ -1,1 +1,4 @@
-pub mod welcome;
+pub mod auth;
+pub mod home;
+pub mod me;
+pub mod password;
